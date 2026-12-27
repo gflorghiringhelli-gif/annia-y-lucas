@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+   <title>Annia & Lucas · Nuestros XV Años</title>
+
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <div id="toast" class="toast">¡ALIAS COPIADO!</div>
+
+   <audio id="musicaInvitacion" preload="auto" loop>
+      <source src="img/musica.mp3" type="audio/mpeg">
+   </audio>
+
+   <div id="music-toggle" class="music-btn" onclick="toggleMusic()" aria-label="Control de música">
+       <i class="fa-solid fa-music"></i>
+   </div>
+
+   <!-- SOBRE INICIAL -->
+   <div id="contenedor-principal" onclick="activarInvitacion()">
+       <video id="videoSobre" playsinline muted preload="auto">
+           <source src="img/1.mp4" type="video/mp4">
+       </video>
+       <img src="img/sobre.png" alt="Sobre de invitación" id="imgSobreEstetica">
+       <div id="capa-boton">
+           <button type="button" class="boton-elegante-inicio" id="btn-toca-abrir" onclick="event.stopPropagation(); activarInvitacion();">
+               Tocá el sobre para abrir
+           </button>
+       </div>
+   </div>
+
+   <div id="seccion-final" class="oculto">
+       <!-- FONDO TROPICAL + DESTELLOS -->
+       <div class="bg-lights-layer">
+           <div class="orb orb-1"></div>
+           <div class="orb orb-2"></div>
+           <div class="orb orb-3"></div>
+           <div id="sparkles-container"></div>
+       </div>
+
+       <div class="bloque-contenido-general">
+
+           <!-- PORTADA GRANDE -->
+           <section class="hero-section">
+               <img src="img/portada.png" alt="Annia y Lucas" id="fotoPortada">
+               <div class="hero-frame-border"></div>
+               <div class="hero-overlay-gradient"></div>
+               <div class="hero-title-overlay">
+                   <h1 class="hero-nombres">Annia y Lucas</h1>
+                   <p class="hero-sub">XV AÑOS</p>
+               </div>
+               <div class="scroll-hint">
+                   <span>DESLIZÁ</span>
+                   <i class="fa-solid fa-chevron-down"></i>
+               </div>
+           </section>
+
+           <!-- MENSAJE -->
+           <section class="bloque-full bloque-glow">
+               <div class="section-pad">
+                   <div class="glass-card anim-card">
+                       <h2 class="title-serif-large mt-10 anim-item">Nuestros XV</h2>
+                       <div class="hairline-gold mt-15 mb-20 anim-item"></div>
+                       <p class="wedding-message-text anim-item">
+                           Crecimos compartiendo risas, juegos y tantos momentos que hoy forman parte de nuestra historia. A lo largo de los años, compartimos muchas etapas y tuvimos la suerte de contar con personas que estuvieron presentes en cada una de ellas.
+                       </p>
+                       <p class="wedding-message-text mt-15 anim-item">
+                           Hoy queremos celebrar esta ocasión tan especial junto a quienes nos acompañaron en nuestro crecimiento. Nos encantaría que compartan con nosotros una noche que esperamos con tanta ilusión.
+                       </p>
+                   </div>
+               </div>
+           </section>
+
+           <!-- SAVE THE DATE: 3 CÍRCULOS + COUNTDOWN -->
+           <section class="bloque-full bloque-negro">
+               <div class="section-pad">
+                   <div class="calendar-luxury-card anim-card">
+                       <p class="ny-tag">Save the Date</p>
+                       <p class="scratch-instruction mt-10">
+                           Pasá el dedo por cada círculo para descubrir la fecha
+                       </p>
+
+                       <div class="scratch-circles-grid mt-20">
+                           <div class="scratch-circle-wrap">
+                               <canvas class="scratch-canvas" width="144" height="144"></canvas>
+                               <span class="scratch-value">06</span>
+                               <small class="scratch-caption">Día</small>
+                           </div>
+                           <div class="scratch-circle-wrap">
+                               <canvas class="scratch-canvas" width="144" height="144"></canvas>
+                               <span class="scratch-value">FEB</span>
+                               <small class="scratch-caption">Mes</small>
+                           </div>
+                           <div class="scratch-circle-wrap">
+                               <canvas class="scratch-canvas" width="144" height="144"></canvas>
+                               <span class="scratch-value">2027</span>
+                               <small class="scratch-caption">Año</small>
+                           </div>
+                       </div>
+
+                       <div id="countdown-deslizable" class="countdown-slide-panel">
+                           <div class="countdown-container mt-20">
+                               <div class="time-box"><span id="dias">00</span><small>DÍAS</small></div>
+                               <div class="time-box"><span id="horas">00</span><small>HORAS</small></div>
+                               <div class="time-box"><span id="minutos">00</span><small>MIN</small></div>
+                               <div class="time-box"><span id="segundos">00</span><small>SEG</small></div>
+                           </div>
+                           <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+de+Annia+%26+Lucas&dates=20270206T220000Z/20270207T060000Z&details=Celebraci%C3%B3n+de+XV+A%C3%B1os+de+Annia+y+Lucas.+Misa:+Capilla+Mar%C3%ADa+Auxiliadora+(19:00+hs).+Recepci%C3%B3n:+AEDA+(21:00+hs).&location=Capilla+Mar%C3%ADa+Auxiliadora+%2F+AEDA" target="_blank" class="btn-block-ny btn-shimmer mt-20">
+                               <i class="fa-regular fa-calendar-plus"></i> Agendar en Calendar
+                           </a>
+                       </div>
+                   </div>
+               </div>
+           </section>
+
+           <!-- UBICACIONES -->
+           <section class="bloque-full bloque-glow">
+               <div class="section-pad">
+                   <div class="location-arch-card anim-card">
+                       <div class="arch-badge-top"><i class="fa-solid fa-church"></i></div>
+                       <p class="ny-tag mt-15">Ceremonia Religiosa</p>
+                       <h2 class="location-title mt-5">Capilla María Auxiliadora</h2>
+                       <p class="location-date mt-10">06/02/2027 · 19:00 HS</p>
+                       <a href="https://maps.app.goo.gl/pG7ML4Dh8noH6Ub4A?g_st=iw" target="_blank" class="btn-block-ny btn-shimmer mt-20">
+                           Ver Ubicación Iglesia
+                       </a>
+
+                       <div class="hairline-gold mt-25 mb-20"></div>
+
+                       <div class="arch-badge-top arch-fucsia"><i class="fa-solid fa-champagne-glasses"></i></div>
+                       <p class="ny-tag mt-15">Fiesta / Recepción</p>
+                       <h2 class="location-title mt-5">AEDA</h2>
+                       <p class="location-date mt-10">06/02/2027 · 21:00 HS</p>
+                       <a href="https://maps.app.goo.gl/CcE7TitvEAfcJjMT8?g_st=ic" target="_blank" class="btn-block-ny btn-shimmer mt-20">
+                           Ver Ubicación AEDA
+                       </a>
+                   </div>
+               </div>
+           </section>
+
+           <!-- DRESS CODE -->
+           <section class="bloque-full bloque-negro">
+               <div class="section-pad">
+                   <div class="dress-code-frame anim-card">
+                       <p class="dress-badge">DRESS CODE · ELEGANTE</p>
+                       <p class="dress-rule mt-15">
+                           Colores reservados: <strong>blanco</strong>, <strong>verde musgo</strong> y <strong>tiffany</strong>.
+                       </p>
+                       <div class="palette-row mt-25">
+                           <div class="palette-chip">
+                               <span class="swatch swatch-white"></span>
+                               <small>Blanco</small>
+                           </div>
+                           <div class="palette-chip">
+                               <span class="swatch swatch-musgo"></span>
+                               <small>Musgo</small>
+                           </div>
+                           <div class="palette-chip">
+                               <span class="swatch swatch-tiffany"></span>
+                               <small>Tiffany</small>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </section>
+
+           <!-- GALERÍA CARRUSEL -->
+           <section class="bloque-full bloque-glow">
+               <div class="section-pad">
+                   <div class="glass-card anim-card">
+                       <p class="ny-tag">Álbum</p>
+                       <h2 class="title-serif-large mt-10">Nosotros</h2>
+                       <div class="carrusel-container mt-20">
+                           <div class="carrusel-track" id="carruselTrack">
+                               <div class="carrusel-slide"><img src="img/foto 1.png" alt="Foto 1" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto 2.png" alt="Foto 2" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto 3.png" alt="Foto 3" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto 4.png" alt="Foto 4" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto 5.png" alt="Foto 5" onclick="abrirLightbox(this.src)"></div>
+                               <div class="carrusel-slide"><img src="img/foto 6.png" alt="Foto 6" onclick="abrirLightbox(this.src)"></div>
+                           </div>
+                           <div class="carrusel-controles mt-15">
+                               <button type="button" class="carrusel-btn" onclick="moverCarrusel(-1)" aria-label="Anterior">
+                                   <i class="fa-solid fa-chevron-left"></i>
+                               </button>
+                               <div class="carrusel-dots" id="carruselDots"></div>
+                               <button type="button" class="carrusel-btn" onclick="moverCarrusel(1)" aria-label="Siguiente">
+                                   <i class="fa-solid fa-chevron-right"></i>
+                               </button>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </section>
+
+           <!-- REGALO & TRANSFERENCIA -->
+           <section class="bloque-full bloque-negro">
+               <div class="section-pad">
+                   <div class="regalo-box-luxury anim-card">
+                       <div class="regalo-tab-top">SUGERENCIA DE REGALO</div>
+                       <div class="gift-icon-ring mt-10"><i class="fa-solid fa-gift"></i></div>
+                       <p class="regalo-texto-intro mt-15">
+                           El mejor regalo es compartir esta noche con nosotros. Si deseás hacernos un obsequio, podés enviarlo por transferencia:
+                       </p>
+                       <div class="alias-card mt-15">
+                           <p class="alias-intro">
+                               Financiera Paraguayo Japonesa<br>
+                               Titular: <strong>Marta Valdez</strong>
+                           </p>
+                           <div class="alias-box-inline mt-15">
+                               <span id="aliasTexto">0992330695</span>
+                               <button type="button" class="btn-copy-ny" onclick="copiarAlias()">COPIAR</button>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </section>
+
+           <!-- GUESTBOOK -->
+           <section class="bloque-full bloque-glow">
+               <div class="section-pad">
+                   <div class="glass-card anim-card">
+                       <p class="ny-tag">Guestbook</p>
+                       <h2 class="title-serif-large mt-10">Dejanos tu Deseo</h2>
+                       <form id="guestbookForm" class="mt-20" onsubmit="enviarDeseo(event)">
+                           <input type="text" id="deseoNombre" class="gb-input" placeholder="Tu nombre" required>
+                           <textarea id="deseoMensaje" class="gb-textarea" rows="3" placeholder="Escribí un mensaje para Annia y Lucas..." required></textarea>
+                           <button type="submit" class="btn-block-ny btn-shimmer mt-10">Enviar Deseo</button>
+                       </form>
+                       <div id="deseosLista" class="deseos-lista mt-20"></div>
+                   </div>
+               </div>
+           </section>
+
+           <!-- RSVP -->
+           <section class="bloque-full bloque-negro">
+               <div class="section-pad">
+                   <div class="rsvp-luxury-box anim-card">
+                       <p class="ny-tag">Confirmación de Asistencia</p>
+                       <p class="rsvp-texto-intro mt-15">
+                           Por favor, confirmá tu asistencia antes del:
+                       </p>
+                       <p class="rsvp-date-big mt-10">15 / 01 / 2027</p>
+                       <a href="https://wa.me/595992330695?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Annia%20y%20Lucas%20el%2006/02/2027." target="_blank" class="btn-block-ny btn-shimmer mt-20">
+                           <i class="fa-brands fa-whatsapp"></i> Confirmar por WhatsApp
+                       </a>
+                   </div>
+               </div>
+           </section>
+
+           <!-- CIERRE -->
+           <section class="bloque-full bloque-glow footer-end-section">
+               <div class="section-pad">
+                   <p class="footer-small-caps anim-item">CON TODO NUESTRO CARIÑO</p>
+                   <h2 class="footer-esperamos mt-10 anim-item">TE ESPERAMOS</h2>
+                   <p class="names-footer-cinzel mt-15 anim-item">Annia y Lucas</p>
+                   <div class="footer-date-line mt-20 anim-item">
+                   </div>
+                   <div class="credits-badge mt-30 anim-item">
+                       <span class="credits-text">GHISA DIGITAL - Tel: 0981 228 720</span>
+                   </div>
+               </div>
+           </section>
+
+       </div>
+   </div>
+
+   <div id="lightboxModal" class="lightbox-modal" onclick="cerrarLightbox()">
+       <img id="lightboxImg" src="" alt="Foto ampliada">
+   </div>
+
+   <script src="script.js"></script>
+</body>
+</html>
